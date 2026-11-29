@@ -23,6 +23,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
   motion,
@@ -46,10 +47,12 @@ const items: NavItem[] = [
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
 
   /*
@@ -133,6 +136,7 @@ export default function Navbar() {
 
     for (const item of items) {
       const hashOnly = item.href.split("#")[1];
+      if (!hashOnly) continue;
       const el = document.getElementById(hashOnly);
 
       if (!el) continue;
@@ -185,8 +189,9 @@ export default function Navbar() {
             <NavigationMenu>
               <NavigationMenuList>
                 {items.map((item) => {
-                  const hashOnly = `#${item.href.split("#")[1]}`;
-                  const active = activeHash === hashOnly;
+                  const active = item.href.includes("#")
+                    ? pathname === "/" && item.href === `/${activeHash}`
+                    : pathname === item.href;
                   return (
                     <NavigationMenuItem key={item.href}>
                       <NavigationMenuLink
@@ -243,8 +248,9 @@ export default function Navbar() {
 
                 <div className="flex flex-col mt-6">
                   {items.map((item) => {
-                    const hashOnly = `#${item.href.split("#")[1]}`;
-                    const active = activeHash === hashOnly;
+                    const active = item.href.includes("#")
+                      ? pathname === "/" && item.href === `/${activeHash}`
+                      : pathname === item.href;
                     return (
                       <SheetClose key={item.href} asChild>
                         <Link

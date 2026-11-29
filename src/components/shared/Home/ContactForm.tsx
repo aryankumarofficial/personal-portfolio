@@ -6,6 +6,7 @@ import {
   InputGroupInput,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
+import { contact } from "@/lib/data/profile/contact";
 import { sendMessageApi } from "@/lib/api";
 import { Contact, contactSchema } from "@/Schema/Contact";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -40,11 +41,13 @@ export default function ContactForm() {
         company,
       });
 
-      toast.success("Message sent successfully!");
-    } catch (error) {
-      toast.error((error as Error).message || "Failed to send Message");
-    } finally {
       hookform.reset();
+      toast.success("Message sent successfully!");
+    } catch {
+      hookform.setError("root.delivery", {
+        type: "server",
+        message: "We couldn’t confirm delivery.",
+      });
     }
   };
 
@@ -136,8 +139,16 @@ export default function ContactForm() {
             )}
           />
 
-          <Button disabled={hookform.formState.isLoading} type="submit">
-            {hookform.formState.isSubmitting ? "sending..." : "send Message"}
+          {hookform.formState.errors.root?.delivery && (
+            <p role="alert" className="text-sm">
+              {hookform.formState.errors.root.delivery.message} Try sending again or email{" "}
+              <a className="underline" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>.
+            </p>
+          )}
+          <Button disabled={hookform.formState.isSubmitting} type="submit">
+            {hookform.formState.isSubmitting ? "Sending…" : "Send message"}
           </Button>
         </FieldGroup>
       </form>

@@ -1,29 +1,12 @@
 export const about = {
-  title: `About Me`,
+  title: "About me",
   description: [
-    `I'm a Full-Stack Engineer specializing in building scalable SaaS platforms,
-  dashboards, and backend systems using modern technologies like Next.js,
-  PostgreSQL, and TypeScript.`,
-
-    `I focus on clean architecture, performance, and real-world production systems.
-  I've built admin dashboards, collaboration platforms, and full-stack web apps,
-  and completed professional internship experience working on production codebases.`,
+    "I started with a diploma in Computer Science and Engineering at New Government Polytechnic, Patna, before moving to Bhopal for my B.Tech.",
+    "At Arks Labs, I worked on the backend of AgriLearn Nexus in a two-person team. My work supported course registrations and helped participants track their submissions.",
+    "I’m open to software engineering internships and freelance web development projects.",
   ],
-  stats: [
-    {
-      label: `Years experience`,
-      value: 3,
-      suffix: "5",
-    },
-    {
-      label: `Projects Built`,
-      value: 15,
-      suffix: "5",
-    },
-    {
-      label: `Technologies used`,
-      value: 15,
-      suffix: "5",
-    },
-  ],
+  work: {
+    href: "/projects/agrilearn-nexus",
+    label: "Read the AgriLearn case study",
+  },
 };

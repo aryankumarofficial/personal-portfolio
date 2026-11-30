@@ -30,6 +30,8 @@ export default function Hero() {
       </div>
       <Image
         src="/images/aryan.jpg"
+        preload
+        sizes="(min-width: 640px) 288px, 256px"
         width={320}
         height={320}
         alt="Aryan Kumar"

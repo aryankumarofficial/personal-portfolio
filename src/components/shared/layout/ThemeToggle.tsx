@@ -23,7 +23,8 @@ export default function ThemeToggle() {
 
   const isDark = resolvedTheme === "dark";
   return (
-    <div
+    <button
+      type="button"
       className="
           relative flex items-center
           w-14 h-7.5
@@ -33,11 +34,11 @@ export default function ThemeToggle() {
           transition-colors
         "
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      role="button"
+      aria-pressed={isDark}
       aria-label="Toggle theme"
     >
       {/* sliding circle */}
-      <div
+      <span
         className={cn(
           `
             absolute
@@ -57,7 +58,7 @@ export default function ThemeToggle() {
         ) : (
           <Sun className="w-3.5 h-3.5" />
         )}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }

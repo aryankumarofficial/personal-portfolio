@@ -1,3 +1,7 @@
+## Contact form configuration
+
+Set `NEXT_PUBLIC_BACKEND_URL` in `.env.local` to the portfolio API origin (for example, `http://localhost:5000`) before starting or building the app. The form sends enquiries to its `/contact` endpoint. Without that setting, visitors can browse the site and contact Aryan by email.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

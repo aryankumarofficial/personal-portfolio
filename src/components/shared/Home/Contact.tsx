@@ -1,70 +1,48 @@
 "use client";
 
 import { contact } from "@/lib/data/profile";
-import { motion } from "motion/react";
-import { fadeUp, staggerContainer } from "@/lib/motion";
 
 import ContactForm from "./ContactForm";
+
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { plans } from "@/lib/data/plans";
+
+function PackageEnquiry() {
+  const searchParams = useSearchParams();
+  const plan = plans.find((item) => item.id === searchParams.get("package"));
+  return <ContactForm key={plan?.id ?? "general"} packageName={plan?.name} />;
+}
 
 export default function Contact() {
   return (
     <section id="contact" className="relative py-32 overflow-hidden">
-      {/* animated glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 bg-primary/20 blur-[140px] rounded-full -z-10"
-      />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 bg-primary/20 blur-[140px] rounded-full -z-10" />
 
       <div className="max-w-3xl mx-auto px-6">
-        <motion.div
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          className="border rounded-2xl p-10 bg-muted/30 backdrop-blur text-center relative"
-        >
+        <div className="border rounded-2xl p-10 bg-muted/30 backdrop-blur text-center relative">
           {/* title */}
-          <motion.h2
-            variants={fadeUp}
-            className="text-3xl md:text-4xl font-bold"
-          >
-            {contact.title}
-          </motion.h2>
+          <h2 className="text-3xl md:text-4xl font-bold">{contact.title}</h2>
 
           {/* description */}
-          <motion.p
-            variants={fadeUp}
-            className="text-muted-foreground mt-4 leading-relaxed text-left"
-          >
+          <p className="text-muted-foreground mt-4 leading-relaxed text-left">
             {contact.description}
-          </motion.p>
+          </p>
 
-          {/* email row with copy */}
-          <motion.div
-            variants={fadeUp}
-            className="flex items-center justify-center gap-3 mt-6 flex-wrap"
-          >
-            <ContactForm />
-          </motion.div>
+          <div className="flex items-center justify-center gap-3 mt-6 flex-wrap">
+            <Suspense fallback={<ContactForm />}>
+              <PackageEnquiry />
+            </Suspense>
+          </div>
 
           {/* socials */}
-          <motion.div
-            variants={fadeUp}
-            className="flex justify-center gap-6 mt-8 flex-wrap"
-          >
-            {contact.socials.map((social, idx) => {
+          <div className="flex justify-center gap-6 mt-8 flex-wrap">
+            {contact.socials.map((social) => {
               const Icon = social.icon;
               return (
                 <a
-                  key={idx}
+                  key={social.href}
+                  aria-label={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -74,8 +52,8 @@ export default function Contact() {
                 </a>
               );
             })}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

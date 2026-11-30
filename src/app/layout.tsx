@@ -19,6 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.aryankumarofficial.dev"),
   title: {
     default: "Aryan Kumar | Full Stack Engineer",
     template: "%s | Aryan Kumar",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     title: "Aryan Kumar | Full Stack Engineer",
     description:
       "Full Stack Engineer building scalable web applications using Next.js and modern technologies.",
-    url: "https://aryankumarofficial.dev",
+    url: "https://www.aryankumarofficial.dev",
     siteName: "Aryan Kumar Portfolio",
     locale: "en_US",
     type: "website",

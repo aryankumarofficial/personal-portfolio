@@ -1,29 +1,7 @@
 export const HeroData = {
   name: "Aryan Kumar",
-
-  role: "Full-Stack Engineer",
-
-  headline: {
-    prefix: `Building scalable`,
-    highlight: `SaaS`,
-    suffix:`dashboards, and modern web apps.`
-  },
-
+  role: "Full-stack developer",
   description:
-    "Full-stack developer specializing in SaaS architecture, REST APIs, authentication systems, and scalable database design.",
-
-  availability: "Available for freelance & internships",
-
-  techStack: [
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Node.js",
-    "Prisma",
-    "Docker",
-  ],
-
-  social: {
-    github: "https://github.com/aryankumarofficial",
-  },
+    "I build web apps for teams that need to track submissions, take payments or monitor services. I’m studying B.Tech CSE at OIST, Bhopal, and graduate in 2027.",
+  social: { github: "https://github.com/aryankumarofficial" },
 } as const;

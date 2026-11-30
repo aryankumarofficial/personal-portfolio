@@ -11,6 +11,7 @@ export interface ContactDataType {
 }
 
 export interface Socail {
+  label: string;
   icon: ComponentType;
   href: string;
 }
@@ -27,10 +28,12 @@ export const contact: ContactDataType = {
 
   socials: [
     {
+      label: "GitHub",
       icon: Github,
       href: "https://github.com/aryankumarofficial",
     },
     {
+      label: "LinkedIn",
       icon: Linkedin,
       href: "https://linkedin.com/in/aryankumarofficial",
     },

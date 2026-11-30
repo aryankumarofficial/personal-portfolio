@@ -31,6 +31,7 @@ import {
   useTransform,
   useMotionValueEvent,
   useSpring,
+  useReducedMotion,
 } from "motion/react";
 
 import { useEffect, useState } from "react";
@@ -47,11 +48,12 @@ const items: NavItem[] = [
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/pricing", label: "Website packages" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const reduceMotion = useReducedMotion();
   const pathname = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
 
@@ -165,14 +167,14 @@ export default function Navbar() {
       {/* navbar */}
       <motion.header
         animate={{
-          y: visible ? 0 : -100,
+          y: visible || reduceMotion ? 0 : -100,
         }}
         transition={{
           duration: 0.25,
           ease: "easeOut",
         }}
         style={{
-          height,
+          height: reduceMotion ? 64 : height,
           backdropFilter: blur,
         }}
         className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/60"
@@ -181,11 +183,10 @@ export default function Navbar() {
           {/* logo */}
           <Link href="/#home" scroll={false} className="flex flex-col">
             <span className="font-semibold text-lg">{HeroData.name}</span>
-
           </Link>
 
           {/* desktop */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <NavigationMenu>
               <NavigationMenuList>
                 {items.map((item) => {
@@ -233,10 +234,14 @@ export default function Navbar() {
           <ThemeToggle />
 
           {/* mobile */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                >
                   <Menu />
                 </Button>
               </SheetTrigger>

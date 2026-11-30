@@ -6,12 +6,12 @@ import Projects from "@/components/shared/Home/Projects";
 
 export default function Home() {
   return (
-    <main className="pt-32">
+    <div className="pt-32">
       <Hero />
       <Projects />
       <Experience />
       <About />
       <Contact />
-    </main>
+    </div>
   );
 }

@@ -11,13 +11,13 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     id: "madrocket",
-    role: "Full-Stack Developer Intern",
-    company: "Madrocket Technologies",
-    period: "2025",
+    role: "Frontend Developer Intern",
+    company: "Madrocket Media & Technology",
+    period: "Feb – Apr 2025",
     location: "Remote",
     description:
-      "Built scalable dashboard modules, authentication flows, and optimized database queries using Next.js and PostgreSQL.",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
+      "Built responsive React components for the company’s MVP and connected them to APIs and third-party services.",
+    tech: ["React", "JavaScript", "API integration"],
   },
 
   {

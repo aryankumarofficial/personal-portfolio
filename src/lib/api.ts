@@ -3,9 +3,7 @@ import axios, { AxiosError } from "axios";
 
 const apiUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-if (!apiUrl) {
-  throw new Error(`Backend API not setup properly: ${apiUrl}`);
-}
+export const contactEnabled = Boolean(apiUrl);
 
 export const api = axios.create({
   baseURL: apiUrl,
@@ -25,5 +23,6 @@ api.interceptors.response.use(
 );
 
 export const sendMessageApi = async (message: Message) => {
+  if (!contactEnabled) throw new Error("Contact form is unavailable.");
   await api.post("/contact", message);
 };

@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,7 +12,7 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group";
 import { contact } from "@/lib/data/profile/contact";
-import { sendMessageApi } from "@/lib/api";
+import { contactEnabled, sendMessageApi } from "@/lib/api";
 import { Contact, contactSchema } from "@/Schema/Contact";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -19,14 +24,16 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-export default function ContactForm() {
+export default function ContactForm({ packageName }: { packageName?: string }) {
   const hookform = useForm<Contact>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
       company: "",
-      message: "",
+      message: packageName
+        ? `I’m interested in the ${packageName} package. `
+        : "",
     },
     mode: "onSubmit",
     reValidateMode: "onBlur",
@@ -41,7 +48,7 @@ export default function ContactForm() {
         company,
       });
 
-      hookform.reset();
+      hookform.reset({ name: "", email: "", company: "", message: "" });
       toast.success("Message sent successfully!");
     } catch {
       hookform.setError("root.delivery", {
@@ -51,9 +58,21 @@ export default function ContactForm() {
     }
   };
 
+  if (!contactEnabled) {
+    return (
+      <a className="underline" href={`mailto:${contact.email}`}>
+        Email {contact.email}
+      </a>
+    );
+  }
+
   return (
     <section className="w-full max-w-xs">
-      <form id="contact-form" onSubmit={hookform.handleSubmit(onSubmit)}>
+      <form
+        noValidate
+        id="contact-form"
+        onSubmit={hookform.handleSubmit(onSubmit)}
+      >
         <FieldGroup>
           <Controller
             name="name"
@@ -66,6 +85,10 @@ export default function ContactForm() {
                     <User2 />
                   </InputGroupAddon>
                   <InputGroupInput
+                    aria-invalid={fieldState.invalid}
+                    aria-describedby={
+                      fieldState.invalid ? "name-error" : undefined
+                    }
                     id="name"
                     type="text"
                     data-invalid={fieldState.invalid}
@@ -73,6 +96,9 @@ export default function ContactForm() {
                     {...field}
                   />
                 </InputGroup>
+                <FieldError id="name-error">
+                  {fieldState.error?.message}
+                </FieldError>
               </Field>
             )}
           />
@@ -87,6 +113,10 @@ export default function ContactForm() {
                     <MailQuestion />
                   </InputGroupAddon>
                   <InputGroupInput
+                    aria-invalid={fieldState.invalid}
+                    aria-describedby={
+                      fieldState.invalid ? "email-error" : undefined
+                    }
                     id="email"
                     type="email"
                     data-invalid={fieldState.invalid}
@@ -94,6 +124,9 @@ export default function ContactForm() {
                     {...field}
                   />
                 </InputGroup>
+                <FieldError id="email-error">
+                  {fieldState.error?.message}
+                </FieldError>
               </Field>
             )}
           />
@@ -123,28 +156,37 @@ export default function ContactForm() {
             control={hookform.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="message">message</FieldLabel>
+                <FieldLabel htmlFor="message">Message</FieldLabel>
                 <InputGroup className="flex justify-center items-center">
                   <InputGroupAddon>
                     <MessageSquare />
                   </InputGroupAddon>
                   <InputGroupTextarea
+                    aria-invalid={fieldState.invalid}
+                    aria-describedby={
+                      fieldState.invalid ? "message-error" : undefined
+                    }
                     id="message"
                     data-invalid={fieldState.invalid}
-                    placeholder="your work is really awesome"
+                    placeholder="What would you like to build?"
                     {...field}
                   />
                 </InputGroup>
+                <FieldError id="message-error">
+                  {fieldState.error?.message}
+                </FieldError>
               </Field>
             )}
           />
 
           {hookform.formState.errors.root?.delivery && (
             <p role="alert" className="text-sm">
-              {hookform.formState.errors.root.delivery.message} Try sending again or email{" "}
+              {hookform.formState.errors.root.delivery.message} Try sending
+              again or email{" "}
               <a className="underline" href={`mailto:${contact.email}`}>
                 {contact.email}
-              </a>.
+              </a>
+              .
             </p>
           )}
           <Button disabled={hookform.formState.isSubmitting} type="submit">

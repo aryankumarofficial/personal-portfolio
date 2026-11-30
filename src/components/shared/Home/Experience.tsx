@@ -1,8 +1,4 @@
-"use client";
-
-import { experiences } from "@/lib/data/profile";
-import { motion } from "motion/react";
-import { fadeUp } from "@/lib/motion";
+import { experiences } from "@/lib/data/profile/experience";
 import { cn } from "@/lib/utils";
 
 export default function Experience() {
@@ -10,19 +6,13 @@ export default function Experience() {
     <section id="experience" className="relative py-32">
       <div className="max-w-5xl mx-auto px-6">
         {/* heading */}
-        <motion.div
-          variants={fadeUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          className="mb-16"
-        >
+        <div className="mb-16">
           <h2 className="text-3xl font-bold">Experience</h2>
 
           <p className="text-muted-foreground mt-2">
             My professional journey building scalable systems
           </p>
-        </motion.div>
+        </div>
 
         {/* timeline container */}
         <div className="relative">
@@ -33,20 +23,8 @@ export default function Experience() {
             const isLeft = index % 2 === 0;
 
             return (
-              <motion.div
+              <div
                 key={exp.id}
-                initial={{
-                  opacity: 0,
-                  x: isLeft ? -40 : 40,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                }}
                 className={cn(
                   `relative mb-12 flex md:items-center`,
                   isLeft ? "md:justify-start" : "md:justify-end",
@@ -80,7 +58,7 @@ export default function Experience() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

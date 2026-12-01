@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { about } from "@/lib/data/profile/about";
 
@@ -38,20 +39,12 @@ export default function About() {
               ))}
             </div>
 
-            {/* stats */}
-            <div className="flex flex-wrap gap-6 sm:gap-10 mt-10">
-              {about.stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-3xl font-bold text-primary">
-                    {stat.value}+
-                  </div>
-
-                  <div className="text-sm text-muted-foreground">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Link
+              href={about.work.href}
+              className="mt-6 inline-block underline underline-offset-4"
+            >
+              {about.work.label}
+            </Link>
           </div>
         </div>
       </div>

@@ -21,13 +21,13 @@ export const experiences: Experience[] = [
   },
 
   {
-    id: "freelance",
-    role: "Freelance Full-Stack Developer",
-    company: "Self-Employed",
-    period: "2023 — Present",
-    location: "Remote",
+    id: "flyseas",
+    role: "IT Intern",
+    company: "Flyseas Pvt. Ltd.",
+    period: "Dec 2022 – Jan 2023",
+    location: "Patna",
     description:
-      "Developed SaaS dashboards, admin panels, and backend systems with authentication, analytics, and scalable architecture.",
-    tech: ["Next.js", "Node.js", "MongoDB", "Docker"],
+      "Helped update and test web interfaces while learning the team's development workflow.",
+    tech: ["HTML", "CSS", "JavaScript"],
   },
 ];

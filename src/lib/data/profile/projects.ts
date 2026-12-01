@@ -1,5 +1,6 @@
 export type Project = {
   id: string;
+  featured?: boolean;
   title: string;
   description: string;
   contribution: string;
@@ -14,6 +15,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "pulsecheck-saas",
+    featured: true,
     title: "PulseCheck – Downtime Monitoring SaaS",
     description:
       "Teams use PulseCheck to see when a monitored endpoint goes down and how long it takes to respond.",
@@ -28,7 +30,24 @@ export const projects: Project[] = [
       "PulseCheck dashboard showing uptime, latency and a list of monitors.",
   },
   {
+    id: "kanha-organics",
+    featured: true,
+    title: "Kanha Organics",
+    description:
+      "An online store for shoppers ordering ghee and pantry products directly from the producer.",
+    contribution:
+      "I developed the storefront with a teammate, connecting the catalogue to the ordering flow.",
+    implementation:
+      "Shoppers browse product variants, add items to their cart and continue to checkout. The team manages catalogue content through the admin area.",
+    tech: ["Next.js", "PostgreSQL", "Prisma"],
+    live: "https://www.kanhaorganics.com/",
+    image: "/images/projects/kanha-organics.webp",
+    imageAlt:
+      "Kanha Organics storefront with a jar of A2 cow ghee in the featured banner.",
+  },
+  {
     id: "agrilearn-nexus",
+    featured: true,
     title: "AgriLearn Nexus",
     description:
       "AgriLearn Nexus helps participants register for agriculture training and track their submissions.",
@@ -42,6 +61,22 @@ export const projects: Project[] = [
     image: "/images/projects/agrilearn-nexus.png",
     imageAlt:
       "AgriLearn Nexus home screen with registration and services links over a photograph of farmland.",
+  },
+  {
+    id: "netpulse",
+    featured: true,
+    title: "NetPulse",
+    description:
+      "A Windows overlay for checking upload speed, download speed and latency while another app is open.",
+    contribution:
+      "I built the bandwidth display, optional ping and jitter view, and click-through controls.",
+    implementation:
+      "The overlay reads network adapter throughput and displays it in KB/s or Mbps. Its tray controls let users adjust the theme, position and mouse behaviour.",
+    tech: ["Windows", "C++"],
+    github: "https://github.com/Jatayu-Technology/Net-Pulse",
+    live: "https://net-pulse.aryankumarofficial.dev/",
+    image: "/images/projects/netpulse.webp",
+    imageAlt: "NetPulse product page showing the Windows bandwidth overlay.",
   },
   {
     id: "jct-journal",

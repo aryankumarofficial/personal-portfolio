@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
           fill
           src={project.image}
           alt={project.imageAlt}
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1152px) 540px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 48px)"
           className="object-cover object-top"
         />
       </div>

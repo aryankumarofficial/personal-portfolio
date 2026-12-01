@@ -12,6 +12,12 @@ export const metadata = pageMetadata({
   image: "/images/aryan.jpg",
 });
 
+const rupees = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
 const work = [
   {
     name: "Kanha Organics",
@@ -48,23 +54,35 @@ export default function PricingPage() {
       </p>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {plans.map((plan) => (
-          <Card key={plan.name} className="flex flex-col gap-0 bg-card/60 p-6">
+          <Card
+            key={plan.name}
+            className="grid row-span-5 grid-rows-subgrid gap-y-3 bg-card/60 p-6"
+          >
             <h2 className="text-xl font-semibold">{plan.name}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {plan.audience}
             </p>
             <div className="mt-6">
-              {plan.price && (
-                <p className="text-sm text-muted-foreground">Starts at</p>
-              )}
+              <p className="text-sm text-muted-foreground">
+                {plan.price ? "Build fee from" : "Project fee"}
+              </p>
               <p className="text-3xl font-bold">
-                {plan.price ?? "Custom quote"}
+                {plan.price ? rupees.format(plan.price) : "Custom quote"}
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {plan.care
-                  ? `+ ${plan.care} per year for hosting and care`
-                  : "Hosting and care quoted for your project."}
-              </p>
+              {plan.price && plan.care ? (
+                <>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    + {rupees.format(plan.care)} per year for hosting and care
+                  </p>
+                  <p className="mt-2 text-sm font-semibold">
+                    First year from {rupees.format(plan.price + plan.care)}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Hosting and care quoted for your project.
+                </p>
+              )}
             </div>
             <ul className="mt-6 flex-1 space-y-2 text-sm">
               {plan.features.map((feature) => (

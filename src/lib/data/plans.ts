@@ -3,8 +3,8 @@ export const plans = [
     id: "starter",
     name: "Starter",
     audience: "Shop, clinic or coaching information site",
-    price: "₹8,999",
-    care: "₹2,999",
+    price: 8999,
+    care: 2999,
     features: [
       "Static website, up to 5 pages",
       "Mobile-friendly design",
@@ -16,8 +16,8 @@ export const plans = [
     id: "business",
     name: "Business",
     audience: "Bookings or enquiries for a service business",
-    price: "₹19,999",
-    care: "₹5,999",
+    price: 19999,
+    care: 5999,
     features: [
       "One agreed workflow, e.g. booking requests sent to a staff inbox",
       "Mobile-friendly design",
@@ -29,8 +29,8 @@ export const plans = [
     id: "online-store",
     name: "Online store",
     audience: "Selling products online",
-    price: "₹34,999",
-    care: "₹7,999",
+    price: 34999,
+    care: 7999,
     features: [
       "Product catalogue, cart and online checkout",
       "Mobile-friendly design",

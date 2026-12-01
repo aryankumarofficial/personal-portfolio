@@ -1,40 +1,23 @@
-## Contact form configuration
+# Aryan Kumar’s portfolio
 
-Set `NEXT_PUBLIC_BACKEND_URL` in `.env.local` to the portfolio API origin (for example, `http://localhost:5000`) before starting or building the app. The form sends enquiries to its `/contact` endpoint. Without that setting, visitors can browse the site and contact Aryan by email.
+This Next.js app serves the public portfolio, project case studies, résumé and website packages. Project and pricing edits ship through this repository.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+| Change | File |
+| --- | --- |
+| Homepage name and role | [hero.ts](src/lib/data/profile/hero.ts) |
+| Project descriptions, links and featured selection | [projects.ts](src/lib/data/profile/projects.ts) |
+| Project screenshots | [public/images/projects](public/images/projects) |
+| Package prices, care fees and inclusions | [plans.ts](src/lib/data/plans.ts) |
+| Enquiry form and email fallback | [ContactForm.tsx](src/components/shared/Home/ContactForm.tsx) |
 
-## Getting Started
+## Run locally
 
-First, run the development server:
+Install Bun and Node.js 20.9 or newer. From this checkout run `bun install --frozen-lockfile`. For contact submissions, set `NEXT_PUBLIC_BACKEND_URL=http://localhost:5000` in `.env.local` before building or starting the site. Run `bun run dev` and open `http://localhost:3000`. Without an API URL, Contact displays the portfolio email address.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How enquiries reach the inbox
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A package button opens an editable contact message. The form sends it to the Fastify API’s `POST /contact` route. The API saves accepted enquiries in PostgreSQL before attempting moderation. The authenticated admin inbox lists them and can mark them as read. Run the API on port 5000 and the admin on port 3001 alongside the public site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Fastify API setup and routes](https://github.com/aryankumarofficial/portfolio-backend)
+- [Admin inbox setup](https://github.com/aryankumarofficial/portfolio-admin)
+- [Cross-app release check](docs/enquiry-smoke-test.md)

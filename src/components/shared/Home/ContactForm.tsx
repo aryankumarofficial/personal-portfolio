@@ -21,10 +21,12 @@ import {
   MessageSquare,
   User2,
 } from "lucide-react";
+import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 export default function ContactForm({ packageName }: { packageName?: string }) {
+  const attempt = useRef<{ draft: string; id: string } | null>(null);
   const hookform = useForm<Contact>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -41,13 +43,19 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
 
   const onSubmit = async ({ name, email, message, company }: Contact) => {
     try {
+      const draft = JSON.stringify([name, email, message, company]);
+      if (attempt.current?.draft !== draft) {
+        attempt.current = { draft, id: crypto.randomUUID() };
+      }
       await sendMessageApi({
+        requestId: attempt.current.id,
         name,
         email,
         message,
         company,
       });
 
+      attempt.current = null;
       hookform.reset({ name: "", email: "", company: "", message: "" });
       toast.success("Message sent successfully!");
     } catch {

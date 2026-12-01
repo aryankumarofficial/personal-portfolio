@@ -41,6 +41,8 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
     reValidateMode: "onBlur",
   });
 
+  const { isSubmitting } = hookform.formState;
+
   const onSubmit = async ({ name, email, message, company }: Contact) => {
     try {
       const draft = JSON.stringify([name, email, message, company]);
@@ -97,6 +99,7 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
                     aria-describedby={
                       fieldState.invalid ? "name-error" : undefined
                     }
+                    readOnly={isSubmitting}
                     id="name"
                     type="text"
                     data-invalid={fieldState.invalid}
@@ -125,6 +128,7 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
                     aria-describedby={
                       fieldState.invalid ? "email-error" : undefined
                     }
+                    readOnly={isSubmitting}
                     id="email"
                     type="email"
                     data-invalid={fieldState.invalid}
@@ -174,6 +178,7 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
                     aria-describedby={
                       fieldState.invalid ? "message-error" : undefined
                     }
+                    readOnly={isSubmitting}
                     id="message"
                     data-invalid={fieldState.invalid}
                     placeholder="What would you like to build?"
@@ -197,8 +202,8 @@ export default function ContactForm({ packageName }: { packageName?: string }) {
               .
             </p>
           )}
-          <Button disabled={hookform.formState.isSubmitting} type="submit">
-            {hookform.formState.isSubmitting ? "Sending…" : "Send message"}
+          <Button disabled={isSubmitting} type="submit">
+            {isSubmitting ? "Sending…" : "Send message"}
           </Button>
         </FieldGroup>
       </form>
